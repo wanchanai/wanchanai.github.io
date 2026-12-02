@@ -134,7 +134,7 @@ export function newLife({ role = "fielder", pos, name, rng } = {}) {
   const abil = ABIL[role], n = abil.length;
   const L = { role, rng: r };
   const good = rnd(L, 0, n - 1);
-  const vals = abil.map(() => rnd(L, 6, 11));
+  const vals = abil.map(() => rnd(L, 11, 16));
   const talent = pickW(L, TAL_P), gtype = pickW(L, TYPE_P);
   const bad = (good + rnd(L, 1, n - 1)) % n;
   const coach = (L.rng() - 0.5) * 0.12;
