@@ -19,7 +19,7 @@ export const POS = ["捕手", "一塁手", "二塁手", "三塁手", "遊撃手"
 // 架空の球団名(マイキャリ本体 scenario-codex/public/scenario/pro-career.js の12球団と同じ)
 export const TEAMS = ["北海道ウォリアーズ", "東北クロウズ", "東京タイタンズ", "神奈川ベイコメッツ", "愛知ワイバーンズ", "大阪チーターズ", "千葉セイラーズ", "埼玉パンサーズ", "東京カモメーズ", "大阪バイソンズ", "瀬戸内シャークス", "博多イエローズ"];
 
-const BASE = [0, 30, 27, 20, 9, 3, 0.5], LO = [0, 1, 3, 5, 7, 10, 15], HI = [0, 2, 4, 6, 9, 13, 20];
+const BASE = [0, 24, 25, 25, 12, 4, 0.5], LO = [0, 1, 3, 5, 7, 10, 15], HI = [0, 2, 4, 6, 9, 13, 20];
 const TAL_P = [0, 0, 0, 0, 0, 1], TAL_M = [0.80, 0.91, 1.0, 1.10, 1.22, 1.36];
 const STAGE = [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 1.15, 1.15, 1.15, 1.05, 1.05, 1.05];
 const TYPE_P = [0.25, 0.5, 0.25];
@@ -269,12 +269,12 @@ function rushInP(L) {
 export function rollYear(L, force) {
   const f = force == null ? null : force;
   let rush = null;
-  if (L.rush > 0) { if (L.rush < 4 && L.rng() < 0.6) { L.rush++; rush = "keep"; } else { L.rush = 0; rush = "end"; } }
+  if (L.rush > 0) { if (L.rush < 4 && L.rng() < 0.7) { L.rush++; rush = "keep"; } else { L.rush = 0; rush = "end"; } }
   if (L.rush === 0 && (f === "rush" || (rush !== "end" && L.rng() < rushInP(L)))) { L.rush = 1; rush = "in"; }
-  const m = TAL_M[L.talent] * stageMul(L) * (L.rush ? 1.6 : 1);
+  const m = TAL_M[L.talent] * stageMul(L) * (L.rush ? 1.75 : 1);
   const freeze = f === "freeze" || L.rng() < 0.00008;
   let tiers = L.vals.map((v, i) => {
-    const mm = m * (i === L.good ? 1.25 : i === L.bad ? 0.8 : 1) * (v >= 85 ? 0.6 : v >= 70 ? 0.8 : 1);
+    const mm = m * (i === L.good ? 1.25 : i === L.bad ? 0.8 : 1) * (v >= 85 ? 0.75 : v >= 70 ? 0.9 : 1);
     return pickW(L, BASE.map((w, k) => w * Math.pow(mm, k)));
   });
   if (typeof f === "number") { const j = rnd(L, 0, L.n - 1); tiers = tiers.map((t, i) => i === j ? f : Math.min(t, Math.max(1, f - 1))); }
