@@ -19,7 +19,7 @@ export const POS = ["捕手", "一塁手", "二塁手", "三塁手", "遊撃手"
 // 架空の球団名(マイキャリ本体 scenario-codex/public/scenario/pro-career.js の12球団と同じ)
 export const TEAMS = ["北海道ウォリアーズ", "東北クロウズ", "東京タイタンズ", "神奈川ベイコメッツ", "愛知ワイバーンズ", "大阪チーターズ", "千葉セイラーズ", "埼玉パンサーズ", "東京カモメーズ", "大阪バイソンズ", "瀬戸内シャークス", "博多イエローズ"];
 
-const BASE = [0, 42, 28, 13, 5, 1.7, 0.3], LO = [0, 1, 3, 5, 7, 10, 15], HI = [0, 2, 4, 6, 9, 13, 20];
+const BASE = [0, 30, 27, 20, 9, 3, 0.5], LO = [0, 1, 3, 5, 7, 10, 15], HI = [0, 2, 4, 6, 9, 13, 20];
 const TAL_P = [0, 0, 0, 0, 0, 1], TAL_M = [0.80, 0.91, 1.0, 1.10, 1.22, 1.36];
 const STAGE = [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 1.15, 1.15, 1.15, 1.05, 1.05, 1.05];
 const TYPE_P = [0.25, 0.5, 0.25];
@@ -134,7 +134,7 @@ export function newLife({ role = "fielder", pos, name, rng } = {}) {
   const abil = ABIL[role], n = abil.length;
   const L = { role, rng: r };
   const good = rnd(L, 0, n - 1);
-  const vals = abil.map(() => rnd(L, 3, 8));
+  const vals = abil.map(() => rnd(L, 6, 11));
   const talent = pickW(L, TAL_P), gtype = pickW(L, TYPE_P);
   const bad = (good + rnd(L, 1, n - 1)) % n;
   const coach = (L.rng() - 0.5) * 0.12;
