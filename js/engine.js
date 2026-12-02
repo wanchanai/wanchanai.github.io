@@ -247,7 +247,12 @@ function calcRole(L) {
     const R = L.stage === "college" ? COEF.roleCollege : COEF.roleCorp, senior = (L.stage === "college" ? 4 : L.corpYears) - L.stageYear;
     reg = Math.min(.995, R.reg[0] + senior * R.reg[1]); bench = Math.min(.98, R.bench[0] + senior * R.bench[1]); star = Math.min(.999, R.star[0] + senior * R.star[1]);
   }
-  return q >= star ? "star" : q >= reg ? "reg" : q >= bench ? "bench" : "stand";
+  let kind = q >= star ? "star" : q >= reg ? "reg" : q >= bench ? "bench" : "stand";
+  // 改造: 全国上位の能力なら、校内競争でベンチ外にはしない(能力が高いのにベンチ外はおかしいため)
+  const pin = innerPct(L);
+  if (pin >= 0.97 && ROLE_RANK[kind] < 2) kind = "reg";
+  else if (pin >= 0.90 && ROLE_RANK[kind] < 1) kind = "bench";
+  return kind;
 }
 
 /* ---------- 1年ぶんの抽選(app.js の rollYear と同じ決まり) ---------- */
